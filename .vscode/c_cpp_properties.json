@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "name": "CUDA",
+            "includePath": [
+                "/usr/local/cuda-12.8/include",
+                "/usr/include",
+                "/workspace/Open_Source_Projects/Flash_Attention/libtorch/include",
+                "/workspace/Open_Source_Projects/Flash_Attention/libtorch/include/torch/csrc/api/include"
+            ],
+            "defines": [
+                "__CUDACC__"
+            ],
+            "compilerPath": "/usr/local/cuda-12.8/bin/nvcc",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-x64"
+        }
+    ],
+    "version": 4
+}

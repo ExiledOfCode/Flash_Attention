@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug FlashAttention (最小可运行版, 内置终端)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/flash-atten-main",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
+            "externalConsole": false, // 🚀 改这里！
+            "environment": [
+                {
+                    "name": "LD_LIBRARY_PATH",
+                    "value": "/workspace/Open_Source_Projects/Flash_Attention/libtorch/lib:/usr/local/cuda/lib64"
+                }
+            ],
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing"
+                }
+            ],
+            "logging": {
+                "engineLogging": true,
+                "trace": true,
+                "traceResponse": true
+            }
+        }
+    ]
+}

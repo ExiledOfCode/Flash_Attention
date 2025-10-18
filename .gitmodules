@@ -1,0 +1,3 @@
+[submodule "flash-attention-minimal"]
+	path = flash-attention-minimal
+	url = https://github.com/tspeterkim/flash-attention-minimal.git

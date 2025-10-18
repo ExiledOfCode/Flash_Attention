@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake Build FlashAttention",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build",
+                "--config",
+                "Debug",
+                "--",
+                "-j8"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "isBackground": false
+        },
+        {
+            "label": "C/C++: nvcc 生成活动文件",
+            "type": "shell",
+            "command": "/usr/local/cuda-12.8/bin/nvcc",
+            "args": [
+                "-G",
+                "-g",
+                "-std=c++17",
+                "-arch=sm_86",
+                "-I/usr/local/cuda-12.8/include",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}

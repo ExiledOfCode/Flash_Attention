@@ -1,0 +1,27 @@
+# =============================
+# 🔧 Build files
+# =============================
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# =============================
+# 🧠 Libraries & dependencies
+# =============================
+libtorch/
+libtorch-shared-with-deps-*.zip
+
+# =============================
+# 🧹 Misc
+# =============================
+*.log
+*.out
+*.o
+*.so
+*.a
+*.swp
+.DS_Store
+
+libtorch
