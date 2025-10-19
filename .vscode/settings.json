@@ -1,9 +1,4 @@
 {
-    "C_Cpp.default.compilerPath": "/usr/local/cuda-12.8/bin/nvcc",
-    "C_Cpp.intelliSenseEngine": "default",
-    "cmake.generator": "Unix Makefiles",
-    "cmake.sourceDirectory": "${workspaceFolder}",
-    "cmake.buildDirectory": "${workspaceFolder}/build",
     "files.associations": {
         "*.cu": "cuda-cpp",
         "*.cuh": "cuda-cpp",
@@ -99,4 +94,14 @@
         "span": "cpp",
         "syncstream": "cpp"
     },
+    "C_Cpp.default.compilerPath": "/usr/local/cuda-12.8/bin/nvcc",
+    "C_Cpp.intelliSenseEngine": "default",
+    "cmake.generator": "Unix Makefiles",
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "[cuda-cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "clang-format.style": "file",
+    "editor.formatOnSave": true
 }
