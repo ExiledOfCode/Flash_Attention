@@ -43,6 +43,20 @@
             "problemMatcher": [
                 "$gcc"
             ]
+        },
+        {
+            "label": "Format All CUDA/C++",
+            "type": "shell",
+            "command": "${workspaceFolder}/script/format.sh",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
         }
     ]
 }

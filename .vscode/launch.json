@@ -2,33 +2,46 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug FlashAttention (最小可运行版, 内置终端)",
+            "name": "Debug FlashAttention (CUDA + 内置终端)",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/flash-atten-main",
             "args": [],
             "cwd": "${workspaceFolder}",
-            "stopAtEntry": true,
+            "stopAtEntry": false, // 🚀 启动后直接运行到断点
             "MIMode": "gdb",
-            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb",
-            "externalConsole": false, // 🚀 改这里！
+            "miDebuggerPath": "/usr/local/cuda/bin/cuda-gdb", // ✅ 使用 CUDA 调试器
+            "externalConsole": false, // ✅ 内置终端
             "environment": [
                 {
                     "name": "LD_LIBRARY_PATH",
-                    "value": "/workspace/Open_Source_Projects/Flash_Attention/libtorch/lib:/usr/local/cuda/lib64"
+                    "value": "${workspaceFolder}/libtorch/lib:/usr/local/cuda/lib64"
                 }
             ],
             "setupCommands": [
                 {
-                    "description": "Enable pretty-printing",
-                    "text": "-enable-pretty-printing"
+                    "description": "启用 pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "设置断点在 main 前不中断",
+                    "text": "set breakpoint pending on"
+                },
+                {
+                    "description": "允许 GDB 延迟加载 CUDA 模块",
+                    "text": "set cuda break_on_launch application"
                 }
             ],
+            "sourceFileMap": {
+                "/workspace/Open_Source_Projects/Flash_Attention": "${workspaceFolder}"
+            },
             "logging": {
                 "engineLogging": true,
                 "trace": true,
                 "traceResponse": true
-            }
+            },
+            "symbolSearchPath": "${workspaceFolder}/build"
         }
     ]
 }
